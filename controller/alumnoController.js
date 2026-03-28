@@ -51,3 +51,16 @@ exports.actualizarAlumno = async (req, resp) => {
         resp.status(500).send('Error al actualizar');
     }
 };
+
+// Obtener un solo alumno por ID (Necesario para que el botón Editar llene el modal)
+exports.mostrarAlumnoPorId = async (req, resp) => {
+    try {
+        const alumno = await Alumno.findById(req.params.id);
+        if (!alumno) {
+            return resp.status(404).json({ msg: 'Alumno no encontrado' });
+        }
+        resp.json(alumno);
+    } catch (error) {
+        resp.status(500).send('Error al obtener el alumno');
+    }
+};

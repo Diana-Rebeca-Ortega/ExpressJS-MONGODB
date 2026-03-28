@@ -32,10 +32,13 @@
 								<thead>
 									<tr>
 										<th>Num. Control</th>
-										<th>Nombre</th>
-										<th>Primer Ap.</th>
-                                        <th>Segundo Ap.</th>
-										<th>Acciones</th>
+       									<th>Nombre</th>
+        								<th>Primer Ap.</th>
+        								<th>Segundo Ap.</th>
+        								<th>Fecha Nac.</th>
+        								<th>Semestre</th>
+        								<th>Carrera</th>
+        								<th>Acciones</th>
 									</tr>
 								</thead>
 								<tbody id="dataArea"></tbody>
@@ -160,6 +163,9 @@
 						<td>${row.nombre}</td>
 						<td>${row.primerAp}</td>
                         <td>${row.segundoAp}</td>
+						<td>${row.fechaNac || ''}</td>
+                    	<td>${row.semestre || ''}</td>
+                    	<td>${row.carrera || ''}</td>
 						<td>
 							<button type="button" class="btn btn-warning btn-sm" onclick="detalle('${row._id}')">Editar</button>
 							<button type="button" class="btn btn-danger btn-sm" onclick="eliminar('${row._id}')">Eliminar</button>
